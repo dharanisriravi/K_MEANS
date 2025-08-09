@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color Palette Extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Color Palette Extractor</h1>
+
+        <form method="POST" enctype="multipart/form-data" class="upload-form" id="uploadForm">
+            <div class="upload-box" id="uploadBox">
+                <p>Drag & Drop an Image or Click to Browse</p>
+                <input type="file" name="image" id="imageInput" accept="image/*" hidden>
+            </div>
+            <button type="submit" id="extractBtn">Extract Colors</button>
+        </form>
+
+        <div class="image-preview" id="imagePreview" style="display:none;">
+            <h2>Preview:</h2>
+            <img id="previewImg" src="" alt="Preview Image">
+        </div>
+
+        {% if colors %}
+            <div class="palette">
+                <h2>Extracted Palette:</h2>
+                <div class="swatches">
+                    {% for color in colors %}
+                        <div class="swatch" style="background-color: {{ color }}">
+                            <span>{{ color }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        const uploadBox = document.getElementById('uploadBox');
+        const imageInput = document.getElementById('imageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+
+        uploadBox.addEventListener('click', () => imageInput.click());
+
+        uploadBox.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadBox.classList.add('dragover');
+        });
+
+        uploadBox.addEventListener('dragleave', () => {
+            uploadBox.classList.remove('dragover');
+        });
+
+        uploadBox.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadBox.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                imageInput.files = e.dataTransfer.files;
+                showPreview(file);
+            }
+        });
+
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                showPreview(file);
+            }
+        });
+
+        function showPreview(file) {
+            const reader = new FileReader();
+            reader.onload = () => {
+                previewImg.src = reader.result;
+                imagePreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+</body>
+</html>

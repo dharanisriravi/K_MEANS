@@ -1,0 +1,98 @@
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ffecd2, #fcb69f);
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #333;
+}
+
+.upload-form {
+    margin: 20px 0;
+}
+
+.upload-box {
+    padding: 30px;
+    border: 3px dashed #ff7e5f;
+    border-radius: 12px;
+    background-color: #fff5f0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    background-color: #ffe3d9;
+}
+
+.upload-box.dragover {
+    background-color: #ffd0c2;
+    border-color: #eb5757;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #ff7e5f;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #eb5757;
+}
+
+.image-preview img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.palette {
+    margin-top: 20px;
+}
+
+.swatches {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.swatch {
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    width: 100px;
+    opacity: 0;
+    animation: fadeIn 0.8s forwards;
+}
+
+.swatch span {
+    display: block;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
